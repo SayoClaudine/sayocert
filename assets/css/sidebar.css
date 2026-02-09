@@ -1,0 +1,148 @@
+*, ::before, ::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 130px;
+    background-color: #07032b;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    z-index: 1500;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+header .logo img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+header nav a {
+    color: white;
+    margin-right: 20px;
+    text-decoration: none;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 120px; /* below header */
+    left: 0;
+    width: 20%;
+    height: calc(100vh - 120px);
+    background: #07032b;
+    color: #fff;
+    padding: 20px;
+    font-weight: 600;
+    transition: width 0.35s ease;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.sidebar.hidden {
+    width: 0;
+    padding: 20px 0;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    margin: 12px 0;
+}
+
+.sidebar ul li a {
+    color: #fff;
+    text-decoration: none;
+    display: block;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+.sidebar ul li a:hover {
+    text-decoration: underline;
+}
+
+/* Sidebar toggle */
+.sidebar-toggle {
+    position: fixed;
+    top: 2px;
+    left: 0.5%;
+    transform: translateX(-50%);
+    background: #030227;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    text-align: center;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    color: white;
+    z-index: 2000;
+}
+
+/* Main content */
+.main-content {
+    transition: margin-left 0.35s ease;
+    margin-top: 150px; 
+    padding: 20px;
+}
+
+/* Wrapper keeps content centered */
+.content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* When sidebar is visible, shift main content to the right */
+.main-content.shifted {
+    margin-left: 260px;
+}
+
+
+.main-content table {
+    width: 90%;
+    margin: 0 auto;
+    border-collapse: collapse;
+}
+
+
+footer {
+    width: 100%;
+    background-color: #07032b; 
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 1rem;
+    font-weight: 500;
+    position: relative;
+    margin-top: 400px; 
+    clear: both;
+    height: 100px;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
+}
+
+footer .footer-content {
+    max-width: 1200px;
+    margin: auto;
+    margin-top: 25px;
+}

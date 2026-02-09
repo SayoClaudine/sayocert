@@ -1,0 +1,363 @@
+*,::before, ::after{
+    margin-top: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root {
+    --color-dark-blue: #08004e;
+    --color-light-blue: #040244;
+    --color-white: #ffffff;
+    --color-gray-light: #f4f4f4;
+    --color-border: #13077c;
+    --color-hover: #1E90FF;
+
+}
+
+body {
+    background-color: #6b64aab4;
+}
+
+/* users table */
+.users {
+    width: 100%;
+    background: #0a0a2e;
+    color: #fff;
+    border: 1px solid #2a2a3f;
+    height: 500px;
+}
+.users th {
+    background: #2a2a4f;
+    text-transform: uppercase;
+    font-size: 13px;
+    padding: 10px;
+    text-align: left;
+}
+.users td {
+    padding: 8px;
+    border-top: 1px solid #4c4cbd;
+}
+.users tr:hover {
+    background: #3a3a6f;
+}
+
+/* Students Table */
+.students {
+    border-collapse: collapse;
+    width: 100%;
+    background: #3c3052;
+    color: #fff;
+    border: 2px solid #080120;
+    width: 80%;      
+    margin: 20px auto; 
+    border-collapse: collapse;
+     width: 90%;          
+    margin: 0 auto; 
+}
+.students th {
+    background: #0f0a55;
+    text-transform: uppercase;
+    font-size: 13px;
+    padding: 10px;
+}
+.students td {
+    padding: 8px;
+    border-top: 1px solid #1e2b44;
+}
+
+.action {
+    width: 20%;
+}
+
+.action-btn1 {
+    background-color: rgb(3, 76, 211);
+    border: 2px solid rgb(3, 97, 173);
+    color: white;
+    font-weight: 700;
+    border-radius: 3px;
+    text-decoration: none;
+}
+.action-btn2 {
+    background-color: rgb(177, 2, 2);
+     border: 2px solid rgb(173, 3, 17);
+    color: white;
+    font-weight: 700;
+    border-radius: 3px;
+    margin-left: 25px;
+    text-decoration: none;
+}
+.action-btn3 {
+    background-color: rgb(9, 5, 255);
+     border: 2px solid rgb(30, 7, 238);
+    color: white;
+    font-weight: 700;
+    border-radius: 3px;
+    margin-top: 10px;
+    text-decoration: none;
+}
+
+.students tr:hover {
+    background: #060607d2;
+}
+
+
+/* dashboard first table */
+.recentstud {
+    border-collapse: collapse;
+    width: 100%;
+    background: #1a0641;
+    color: #fff;
+    border: 1px solid #0c0101;
+}
+.recentstud th {
+    background: #130124;
+    font-size: 12px;
+    padding: 8px;
+}
+.recentstud td {
+    padding: 6px 8px;
+    border-top: 1px solid #070000;
+}
+.recentstud tr:hover {
+    background: #a376d6;
+}
+
+/* dashboard second table */
+.recentattest {
+    border-collapse: collapse;
+    width: 100%;
+    background: #090d46;
+    color: #fff;
+    border: 1px solid #100453;
+}
+.recentattest th {
+    background: #0a001d;
+    font-size: 12px;
+    padding: 8px;
+}
+.recentattest td {
+    padding: 6px 8px;
+    border-top: 1px solid #171974;
+}
+.recentattest tr:hover {
+    background: #4c49f1;
+}
+
+/* dashboard third table */
+.logs {
+    border-collapse: collapse;
+    width: 100%;
+    background: #011527;
+    color: #fff;
+    border: 1px solid #12013a;
+}
+.logs th {
+    background: #0d001d;
+    font-size: 12px;
+    padding: 8px;
+}
+.logs td {
+    padding: 6px 8px;
+    border-top: 1px solid #381d42;
+}
+.logs tr:hover {
+    background: #cf84ec;
+}
+
+
+   /* Batch and Batch Students Table */
+.batchstud {
+    width: 100%;
+    background: #151129;
+    color: #fff;
+    border: 1px solid #0e0020;
+    text-decoration: none;
+}
+.batchstud th {
+    background: #09012c;
+    font-size: 13px;
+    padding: 8px;
+}
+.batchstud td {
+    padding: 6px 8px;
+    border-top: 1px solid #090138;
+}
+
+.batchy {
+text-decoration: none;
+color: white;
+}
+
+.btn {
+    background-color: rgb(182, 6, 6);
+    color: white;
+    border-radius: 3px;
+    width: 30px;
+}
+.batchstud tr:hover {
+    background: #47478b;
+}
+.batchy:hover {
+    text-decoration: underline;
+}
+
+
+
+/*  Attestation Table*/
+.attest {
+    border-collapse: collapse;
+    width: 100%;
+    background: #351361;
+    color: #ffffff;
+    border: 1px solid #200d27;
+}
+.attest th {
+    background: #26033a;
+    font-weight: bold;
+    padding: 10px;
+}
+.attest td {
+    padding: 8px;
+    border-top: 1px solid #240541;
+}
+
+.view-btn {
+    background-color: #130024;
+    color: white;
+    text-decoration: none;
+}
+.attest tr:hover {
+    background: #62387a;
+}
+
+
+h2, h3{
+    color: var(--color-dark-blue);
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-weight: 700;
+    font-size: 2rem;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+
+.cat {
+    border-collapse: collapse;
+    width: 100%;
+    background: #2c2864;
+    color: #ffffff;
+    border: 1px solid #0a0e3b;
+}
+.cat th {
+    background: #0c014d;
+    font-weight: bold;
+    padding: 10px;
+}
+.cat td {
+    padding: 8px;
+    border-top: 1px solid #261186;
+}
+
+.cat tr:hover {
+    background: #554be9;
+}
+
+/* others */ 
+
+.links {
+    color: #ffffff;
+    font-size: 1rem;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.links:hover {
+    background-color: rgb(138, 73, 243);
+}
+
+/* summary cards */
+.system-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px;
+    padding: 15px;
+}
+
+.card {
+    background: #170125;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+.card p {
+    font-size: 1.5rem;
+    margin: 0;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+    /* Responsive: 2 columns on tablets, 1 column on phones */
+@media (max-width: 992px) {
+    .system-summary-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 576px) {
+    .system-summary-grid { grid-template-columns: 1fr; }
+}
+
+p {
+    color: white;
+    font-size: 1.25rem;
+    margin-left: 30px;
+}
+
+
+.generate {
+    background-color: #080120;
+    color: white;
+    font-weight: 700;
+    height: 35px;
+    border-radius: 5px;
+    width: 130px;
+    margin-left: 750px;
+}
+
+.back {
+    background-color: #171129;
+    color: white;
+    min-height: 100vh;
+    font-weight: 700;
+    border-radius: 5px;
+    width: 130px;
+}
+ 

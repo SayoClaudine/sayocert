@@ -1,0 +1,49 @@
+iags/
+│
+├── config/
+│   └── db.php                   # Database connection
+│
+├── database/
+│   └── iags.sql                 # Database structure (users, students, passwords hashed)
+│
+├── auth/
+│   ├── login.php                # Login verification (admin & students)
+│   ├── logout.php               # End session
+│   └── session_check.php        # Protect pages (admin / student access)
+│
+├── password/
+│   ├── hash.php                 # Password hashing logic
+│   ├── verify.php               # Password verification logic
+│   ├── change_password.php      # Change password (admin / student)
+│   └── reset_password.php       # Reset password (admin resets student/admin)
+│
+├── admin/
+│   ├── dashboard.php            # Admin home
+│   ├── students.php             # Register & manage students (set/reset password)
+│   ├── categories.php           # HND / Degree
+│   ├── batches.php              # A, B → A1, A2, B1, B2
+│   ├── specialities.php         # Networking, Software, etc.
+│   ├── attestation_view.php     # View attestation (HTML)
+│   ├── attestation_print.php    # Print-only page
+│   └── users.php                # Manage admin users & passwords
+│
+├── student/
+│   ├── dashboard.php            # Student home
+│   ├── profile.php              # Student details
+│   └── change_password.php      # Student changes own password
+│
+├── templates/
+│   └── attestation.php          # Attestation layout (HTML/CSS)
+│
+├── assets/
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── print.js             # window.print() logic
+│
+├── logs/
+│   ├── print_logs.php           # Track who printed & when
+│   └── login_logs.php           # Track logins (optional but professional)
+│
+└── index.php                    # Entry point (login page: admin + student)
+

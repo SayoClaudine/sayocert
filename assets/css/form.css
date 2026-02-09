@@ -1,0 +1,124 @@
+:root {
+    --color-dark-blue: #08004e;
+    --color-light-blue: #040244;
+    --color-white: #ffffff;
+    --color-gray-light: #f4f4f4;
+    --color-border: #13077c;
+    --color-hover: #1E90FF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--color-gray-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.container {
+    display: flex;
+}
+
+.form-card {
+    width: 90%; 
+    background: var(--color-light-blue);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+
+.logo {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.logo img {
+    width: 80px;
+}
+
+
+.form-card h2 {
+    text-align: center;
+    color: var(--color-white);
+    margin-bottom: 25px;
+}
+
+
+.form-card {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.logo,
+.form-card h2,
+.form-card button,
+.error {
+    grid-column: span 2;
+}
+
+
+.form-card input,
+.form-card select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    background: var(--color-dark-blue);
+    color: var(--color-white);
+    font-size: 14px;
+}
+
+
+.form-card input::placeholder {
+    color: #d6d6d6;
+}
+
+
+.form-card input:focus,
+.form-card select:focus {
+    outline: none;
+    border-color: var(--color-hover);
+    box-shadow: 0 0 0 2px rgba(30, 144, 255, 0.2);
+}
+
+
+.form-card input:disabled {
+    background: #3b3b5c;
+    cursor: not-allowed;
+}
+
+
+.form-card button {
+    padding: 12px;
+    background: var(--color-dark-blue);
+    color: var(--color-white);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.form-card button:hover {
+    background: rgba(7, 8, 87, 0.801);
+}
+
+
+.error {
+    color: #ff4d4d;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+
+
