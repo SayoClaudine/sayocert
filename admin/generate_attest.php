@@ -1,109 +1,76 @@
 <?php
 session_start();
-require_once "../config/db.php";
+require_once __DIR__ . "/../config/db.php";
 
-$generatedCount = 0;
+// --- STEP 1: Listen for student selection ---
+if (isset($_POST['generate'])) {
+    $selected_students = $_POST['student_ids'] ?? [];
 
-// Get POST data from batch_students.php
-$student_ids = $_POST['student_ids'] ?? [];
-$batch_id = intval($_POST['batch_id'] ?? 0);
-$template_id = $_POST['template_id'] ?? null;
+    if (empty($selected_students)) {
+        die("Please select at least one student");
+    }
 
-// Validate students
-if (empty($student_ids)) {
-    die("No students selected. <a href='batch_students.php?batch_id=$batch_id'>Go back</a>");
+    $_SESSION['selected_students'] = $selected_students;
+    header("Location: templates.php");
+    exit();
 }
-include __DIR__ . "/../includes/sidebar.php";
-    
+if (isset($_GET['template_id'])) {
+    $template_id = intval($_GET['template_id']);
+    $student_ids = $_SESSION['selected_students'] ?? [];
 
-// STEP 1: If no template selected, show buttons
-if (!$template_id) {
-    echo "<!DOCTYPE html>
-    <html>
-    <head>
-    <title>Generate Attestation</title>
-    </head>
-    
-    <body>
-    <h2>Generate Attestation</h2>
-    <form method='post' action='templates.php'>
-        <!-- Pass students and batch to template page -->
-        ".implode('', array_map(fn($sid)=>"<input type='hidden' name='student_ids[]' value='".intval($sid)."'>", $student_ids))."
-        <input type='hidden' name='batch_id' value='$batch_id'>
-        <button type='submit'>Choose Template</button>
-    </form>
+    if (empty($student_ids)) {
+        die("No students selected. Please go back and select students first.");
+    }
 
-    <form method='post'>
-        ".implode('', array_map(fn($sid)=>"<input type='hidden' name='student_ids[]' value='".intval($sid)."'>", $student_ids))."
-        <input type='hidden' name='batch_id' value='$batch_id'>
-        <input type='hidden' name='template_id' value=''> <!-- Can be blank or last used -->
-        <button type='submit'>Generate Attestation</button>
-    </form>
-    </body>
-    </html>";
-    exit;
+    $stmt = $conn->prepare("SELECT * FROM templates WHERE id = ?");
+    $stmt->bind_param("i", $template_id);
+    $stmt->execute();
+    $template = $stmt->get_result()->fetch_assoc();
+
+    if (!$template) {
+        die("Template not found");
+    }
+
+    // Now generate attestation here
 }
 
-// STEP 2: Template selected → generate attestation
-$template = $conn->query("SELECT * FROM templates WHERE id=".intval($template_id))->fetch_assoc();
+    // Generate for each student
+    foreach ($student_ids as $sid) {
+        $s = $conn->prepare("SELECT fullname, startdate, enddate FROM students WHERE id=?");
+        $s->bind_param("i", $sid);
+        $s->execute();
+        $student = $s->get_result()->fetch_assoc();
 
-echo "<!DOCTYPE html>
-<html>
-<head>
-    
-    <title>Generated Attestations</title>
-    <style>
-        body { font-family: Arial; padding:20px; background:#f4f4f4; }
-        .attestation { border:2px dashed #2980b9; padding:15px; margin-bottom:20px; background:#fff; }
-        .select-att { margin-top:10px; }
-    </style>
-</head>
-<body>
-<h2>Generated Attestations</h2>
-<a href='templates.php?".http_build_query(['student_ids'=>$student_ids,'batch_id'=>$batch_id])."'>← Back to Templates</a><br><br>";
+        if (!$student) continue;
 
-foreach ($student_ids as $sid) {
-    $sid = intval($sid);
-    $student = $conn->query("SELECT s.*, b.name AS batch_name 
-                             FROM students s 
-                             LEFT JOIN batches b ON s.batch_id = b.id 
-                             WHERE s.id=$sid")->fetch_assoc();
+        // Date calculation
+        $start = new DateTime($student['startdate']);
+        $end   = new DateTime($student['enddate']);
+        $diff  = $start->diff($end);
+        $months = ($diff->y * 12) + $diff->m + ($diff->d > 0 ? 1 : 0);
+        if ($months <= 0) $months = 1;
+        $period = $months . " Month(s)";
 
-    if ($student) {
-        $placeholders = [
-            "{{student_name}}" => $student['fullname'],
-            "{{batch}}"        => $student['batch_name'] ?? '',
-            "{{start_date}}"   => $student['startdate'],
-            "{{end_date}}"     => $student['enddate'],
-            "{{issue_date}}"   => date("d M Y")
+        // Replace placeholders
+        $issue_date = date("Y-m-d"); // Format for DB
+        $replace = [
+            '{{student_name}}' => strtoupper($student['fullname']),
+            '{{period}}'       => $period,
+            '{{issue_date}}'   => date("d M Y", strtotime($issue_date))
         ];
 
-        $content = str_replace(array_keys($placeholders), array_values($placeholders), $template['content']);
+        $finalHTML = str_replace(array_keys($replace), array_values($replace), $template['content']);
 
-        // Insert into DB if not already inserted
-        $stmt = $conn->prepare("INSERT INTO issued_attestations (student_id, template_id, content, issue_date) VALUES (?, ?, ?, NOW())");
-        $stmt->bind_param("iis", $sid, $template_id, $content);
-        $stmt->execute();
-        $generatedCount++;
-
-        // Display attestation
-        echo "<div class='attestation'>
-                <h3>Attestation for ".htmlspecialchars($student['fullname'])."</h3>
-                $content
-                <div class='select-att'>
-                    <form method='get' action='print_attest.php' target='_blank'>
-                        <input type='hidden' name='attest_id' value='".$stmt->insert_id."'>
-                        <button type='submit'>Print Attestation</button>
-                    </form>
-                </div>
-              </div>";
+        //Added is_printed column
+        // We use '0' for is_printed because it's newly generated, not yet sent to a printer.
+        $is_printed = 0; 
+        $ins = $conn->prepare("INSERT INTO issued_attestations (student_id, template_id, content, issue_date, printed) VALUES (?, ?, ?, ?, ?)");
+        $ins->bind_param("iissi", $sid, $template_id, $finalHTML, $issue_date, $is_printed);
+        $ins->execute();
     }
-}
 
-echo "<p><strong>Total Generated: $generatedCount</strong></p>";
-echo "<br><a href='batch_students.php?batch_id=$batch_id'>Back to Batch</a>";
-echo "</body></html>";
-?>
-<?php
-include __DIR__ . "/../includes/footer.php";
+    // Cleanup and redirect
+    unset($_SESSION['selected_students']);
+    header("Location: attest_view.php?success=1");
+    exit();
 ?>

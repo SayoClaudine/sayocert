@@ -1,0 +1,23 @@
+.action-btn .edit-btn {
+
+}
+.action-btn .save-btn
+.action-btn .delete-btn
+.action-btn .select-btn
+.action-btns
+.hidden-textarea
+.control-row {
+    
+}
+
+
+.templates-grid{display:flex;flex-wrap:wrap;gap:20px;padding:10px;}
+.template-wrapper{width:500px;border:1px solid #ddd;padding:10px;background:#fff;border-radius:8px;}
+.certificate-preview{border:1px solid #ccc;margin-bottom:10px;padding:10px;background:#f9f9f9;}
+.canvas-container{border:1px solid #ccc;margin-bottom:10px;}
+.hidden-textarea{display:none;}
+.controls{display:none;background:#f9f9f9;padding:10px;border-radius:5px;font-size:12px;margin-top:10px;border:1px solid #eee;}
+.control-row{display:flex;align-items:center;gap:5px;margin-bottom:5px;}
+.action-btns{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:5px;}
+.action-btn{padding:5px 10px;border:none;border-radius:5px;cursor:pointer;color:#fff;font-size:12px;text-decoration:none;}
+.edit-btn{background:#007bff;} .delete-btn{background:#dc3545;} .save-btn{background:#28a745;} .select-btn{background:green;}

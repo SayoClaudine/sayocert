@@ -90,7 +90,7 @@ $students = $stmt->get_result();
 
     <input type="hidden" name="batch_id" value="<?= $batch_id ?>">
     <br>
-    <button type="submit" name="generate"  class="generate">Generate Attestation</button>
+    <button type="submit" name="generate"  class="generate">Issue Attestation</button>
 </form>
 
 <script>
