@@ -1,0 +1,46 @@
+*,::before, ::after{
+    margin-top: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-dark-blue: #001f3f; /* Standard Professional Navy */
+    --color-light-blue: #003366;
+    --color-white: #ffffff;
+    --color-gray-light: #f8f9fa;
+    --color-border: #d1d8e0;
+    --color-hover: #e6f0ff;
+}
+
+body {
+    /* Using white background for the whole page */
+    background-color: var(--color-white);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* users table */
+.users {
+    width: 80%;
+    margin: 20px auto;
+    background: var(--color-white);
+    color: #333;
+    border: 1px solid var(--color-dark-blue);
+    border-collapse: collapse;
+}
+.users th {
+    background: var(--color-dark-blue);
+    color: var(--color-white);
+    text-transform: uppercase;
+    font-size: 13px;
+    padding: 12px;
+    text-align: left;
+}
+.users td {
+    padding: 10px;
+    border-top: 1px solid var(--color-border);
+}
+.users tr:hover {
+    background: var(--color-hover);
+}

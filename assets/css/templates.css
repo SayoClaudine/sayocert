@@ -1,23 +1,46 @@
-.action-btn .edit-btn {
-
-}
-.action-btn .save-btn
-.action-btn .delete-btn
-.action-btn .select-btn
-.action-btns
-.hidden-textarea
-.control-row {
-    
+h2 {
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 30px;
 }
 
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
 
-.templates-grid{display:flex;flex-wrap:wrap;gap:20px;padding:10px;}
-.template-wrapper{width:500px;border:1px solid #ddd;padding:10px;background:#fff;border-radius:8px;}
-.certificate-preview{border:1px solid #ccc;margin-bottom:10px;padding:10px;background:#f9f9f9;}
-.canvas-container{border:1px solid #ccc;margin-bottom:10px;}
-.hidden-textarea{display:none;}
-.controls{display:none;background:#f9f9f9;padding:10px;border-radius:5px;font-size:12px;margin-top:10px;border:1px solid #eee;}
-.control-row{display:flex;align-items:center;gap:5px;margin-bottom:5px;}
-.action-btns{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:5px;}
-.action-btn{padding:5px 10px;border:none;border-radius:5px;cursor:pointer;color:#fff;font-size:12px;text-decoration:none;}
-.edit-btn{background:#007bff;} .delete-btn{background:#dc3545;} .save-btn{background:#28a745;} .select-btn{background:green;}
+.card {
+  width: 310px;
+  border: 1px solid #020229;
+  background-color: #d6cedb;
+  padding: 10px;
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: 2px 2px 6px #aaa;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+iframe {
+  width: 100%;
+  height: 150px;
+  border: none;
+}
+
+.btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #07032b;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}

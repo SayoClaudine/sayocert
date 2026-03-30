@@ -92,34 +92,25 @@ if ($_SERVER['REQUEST_METHOD'] === "POST" && !isset($_POST['ajax'])) {
             VALUES (?,?,?,?,?,?,?,?,?,?,?,?)"
         );
 
-        $stmt->bind_param(
-            "issssssssiii",
-            $user_id,
-            $fullname,
-            $email,
-            $matricule,
-            $institution,
-            $startdate,
-            $enddate,
-            $gender,
-            $portfolio,
-            $categoryId,
-            $specialtyId,
-            $batchId
-        );
+        $stmt->bind_param("issssssssiii", $user_id, $fullname, $email, $matricule, $institution, $startdate, $enddate, $gender, $portfolio, $categoryId, $specialtyId, $batchId);
 
-        $stmt->execute();
-        $stmt->close();
+$stmt->execute();
+$stmt->close();
 
-        $conn->commit();
-        echo "Registration successful";
+/* AUTO LOGIN AFTER REGISTRATION */
+$_SESSION['user_id'] = $user_id;
+$_SESSION['role'] = 'student';
 
-    } catch (Exception $e) {
-        $conn->rollback();
-        echo $e->getMessage();
-    }
+$conn->commit();
+header("Location: ../students/dashboard.php");
+exit();
 
-    $conn->close();
+} catch (Exception $e) {
+    $conn->rollback();
+    echo $e->getMessage();
+}
+
+$conn->close();
 }
 ?>
 
@@ -136,7 +127,6 @@ if ($_SERVER['REQUEST_METHOD'] === "POST" && !isset($_POST['ajax'])) {
 
 <div class="container">
 
-    <!-- LEFT CARD -->
     <form action="register.php" method="POST" class="form-card">
         
         <div class="logo">
@@ -180,7 +170,6 @@ if ($_SERVER['REQUEST_METHOD'] === "POST" && !isset($_POST['ajax'])) {
         <button type="submit">Register</button>
     </form>
 
-    <!-- RIGHT BLANK CARD -->
     <div class="side-card"></div>
 
 </div>

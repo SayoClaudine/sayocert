@@ -9,7 +9,7 @@ $result = $conn->query("SELECT * FROM users ORDER BY id ASC");
 <html>
 <head>
     <title>Users List</title>
-    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="../assets/css/users.css">
 </head>
 <body>
     <?php

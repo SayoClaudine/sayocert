@@ -1,0 +1,92 @@
+
+/* dashboard first table - Recent Students */
+.recentstud {
+    border-collapse: collapse;
+    width: 80%; 
+    margin: 20px auto 40px; 
+    background: var(--color-white); 
+    color: var(--color-dark-blue); 
+    border: 1px solid var(--color-dark-blue); 
+    border-radius: 8px;
+    overflow: hidden;
+}
+.recentstud th {
+    background: var(--color-dark-blue); 
+    color: var(--color-white); 
+    font-size: 13px;
+    padding: 12px;
+    text-align: left;
+}
+.recentstud td {
+    padding: 10px 12px;
+    border-top: 1px solid var(--color-border); 
+}
+.recentstud tr:hover {
+    background: var(--color-hover); 
+    transition: 0.2s;
+}
+
+/* dashboard second table - Attestation Tracking */
+.recentattest {
+    border-collapse: collapse;
+    width: 80%;
+    margin: 20px auto 40px;
+    background: var(--color-white); 
+    color: var(--color-dark-blue);
+    border: 1px solid var(--color-dark-blue);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.recentattest th {
+    background: var(--color-light-blue); 
+    color: var(--color-white);
+    font-size: 13px;
+    padding: 12px;
+    text-align: left;
+}
+.recentattest td {
+    padding: 10px 12px;
+    border-top: 1px solid var(--color-border);
+}
+.recentattest tr:hover {
+    background: var(--color-hover); 
+    transition: 0.2s;
+}
+
+/* dashboard third table - Activity Logs */
+.logs {
+    border-collapse: collapse;
+    width: 80%;
+    margin: 20px auto 50px;
+    background: var(--color-white); 
+    color: #333333;
+    border: 1px solid var(--color-dark-blue);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.logs th {
+    background: var(--color-dark-blue); 
+    color: var(--color-white);
+    font-size: 13px;
+    padding: 12px;
+    text-align: left;
+}
+.logs td {
+    padding: 10px 12px;
+    border-top: 1px solid var(--color-border);
+}
+.logs tr:hover {
+    background: var(--color-gray-light); 
+    transition: 0.2s;
+}
+
+/* Syncing H2 titles with the 80% width white layout */
+h2 {
+    width: 80%;
+    margin: 40px auto 10px;
+    font-family: sans-serif;
+    color: var(--color-dark-blue); 
+    border-left: 5px solid var(--color-dark-blue); 
+    padding-left: 15px;
+    justify-content: flex-start; /* Corrected from center to match border-left style */
+}

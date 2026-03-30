@@ -26,7 +26,6 @@
 <div class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">▲</div>
 
 <div class="sidebar" id="sidebar">
-    <h2>MENU</h2>
     <ul>
         <li><a href="dashboard.php">Dashboard</a></li>
         <li><a href="studtable.php">Students</a></li>
@@ -35,7 +34,6 @@
         <li><a href="catspec.php">Categories & Specialties</a></li>
         <li><a href="attest_view.php">Attestations Issued</a></li>
         <li><a href="templates.php">Templates</a></li>
-        <li><a href="act_logs.php">Activity Logs</a></li>
         <li><a href="profile.php">Profile</a></li>
         <li><a href="reports.php">Reports</a></li>
         <li><a href="logout.php">Logout</a></li>

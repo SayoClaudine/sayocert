@@ -19,12 +19,9 @@ $edit_id = $_GET['edit'] ?? null;
 <head>
     <meta charset="UTF-8">
     <title>Student Management - Admin</title>
-    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="../assets/css/studtable.css">
 </head>
 <body>
-
-
-
     <?php
         include __DIR__ . "/../includes/sidebar.php";
     ?>
@@ -72,7 +69,6 @@ if ($result && $result->num_rows > 0) {
                 <td>
                     <a class='action-btn1' href='?edit={$row['id']}'>Edit</a>
                     <a class='action-btn2' href='delete_student.php?id={$row['id']}' onclick=\"return confirm('Are you sure?')\">Delete</a><br><br>
-                    <a class='action-btn3' href='generate_attest.php?student_id={$row['id']}'>Generate Attestation</a>
                 </td>
             </tr>";
         }

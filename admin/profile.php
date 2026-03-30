@@ -2,80 +2,154 @@
 session_start();
 require_once __DIR__ . "/../config/db.php";
 
-// Fetch admin info from users table
-$userId = $_SESSION['user_id'];
-$stmt = $conn->prepare("SELECT fullname, email FROM users WHERE id = ? AND role = 'admin'");
-$stmt->bind_param("i", $userId);
-$stmt->execute();
-$result = $stmt->get_result();
-$admin = $result->fetch_assoc();
-
-if (!$admin) {
+// 1. Security Check: Ensure user is logged in and is an admin
+if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
     header("Location: login.php");
     exit;
 }
 
+$userId = $_SESSION['user_id'];
+
+// 2. Fetch Admin Data
+$stmt = $conn->prepare("SELECT fullname, email FROM users WHERE id = ?");
+$stmt->bind_param("i", $userId);
+$stmt->execute();
+$admin = $stmt->get_result()->fetch_assoc();
+
+// 3. Handle File Upload
 $photoDir = __DIR__ . "/../assets/images/admins/";
 $photoFile = $photoDir . $userId . ".png";
 
-//upload photo
 if (isset($_POST['upload_photo']) && isset($_FILES['photo'])) {
     if (!is_dir($photoDir)) mkdir($photoDir, 0755, true);
 
-    $tempFile = $_FILES['photo']['tmp_name'];
-    $targetFile = $photoFile;
-
     $allowedTypes = ['image/jpeg', 'image/png', 'image/gif'];
     if (in_array($_FILES['photo']['type'], $allowedTypes)) {
-        if (file_exists($targetFile)) unlink($targetFile);
-
-        if (move_uploaded_file($tempFile, $targetFile)) {
-            header("Location: " . $_SERVER['PHP_SELF']);
+        if (move_uploaded_file($_FILES['photo']['tmp_name'], $photoFile)) {
+            // Success: Refresh to see changes
+            header("Location: profile.php?success=1");
             exit;
         } else {
-            $error = "Failed to upload image. Check folder permissions.";
+            $error = "Upload failed. Check folder permissions.";
         }
     } else {
-        $error = "Only JPG, PNG, GIF files allowed.";
+        $error = "Invalid format. Use JPG, PNG, or GIF.";
     }
 }
 
+// Using a relative web path instead of a full server path
 if (file_exists($photoFile)) {
-    $photoPath = "/assets/images/admins/{$userId}.png?ver=" . filemtime($photoFile);
+    $photoPath = "../assets/images/admins/{$userId}.png?t=" . time();
 } else {
-    $photoPath = "/assets/images/default_admin.png";
+    $photoPath = "../assets/images/default_admin.png";
 }
 ?>
 
 <?php include __DIR__ . "/../includes/header.php"; ?>
 
-<div style="padding: 20px; max-width: 600px; margin: 120px auto 0; background-color: #f4f4f4; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
-    <h2 style="text-align: center; color: #070646;">Admin Profile</h2>
-    
-    <div style="display: flex; flex-direction: column; align-items: center; gap: 15px; margin-top: 20px;">
-        
-        <form method="post" enctype="multipart/form-data" style="position: relative; width: 140px; height: 140px; border-radius: 50%; overflow: hidden; border: 2px solid #13077c;">
-            <img src="<?= $photoPath ?>" alt="Admin Photo" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-            
-            <label for="photo" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: rgba(12,6,90,0.8); color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: bold; font-size: 24px; border: 2px solid white; transition: background-color 0.3s;">+</label>
+<style>
+    .profile-card {
+        padding: 40px 20px;
+        max-width: 450px;
+        margin: 100px auto;
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        text-align: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .photo-container {
+        position: relative;
+        width: 150px;
+        height: 150px;
+        margin: 0 auto 20px;
+    }
+    .profile-img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #f0f0f0;
+        transition: border-color 0.3s;
+    }
+    .upload-label {
+        position: absolute;
+        bottom: 5px;
+        right: 5px;
+        background: #070646;
+        color: white;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        border: 2px solid white;
+        font-size: 20px;
+        transition: transform 0.2s;
+    }
+    .upload-label:hover {
+        transform: scale(1.1);
+        background: #13077c;
+    }
+    .admin-name {
+        font-size: 24px;
+        font-weight: bold;
+        color: #070646;
+        margin: 10px 0 5px;
+    }
+    .admin-email {
+        color: #666;
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+    .role-badge {
+        display: inline-block;
+        background: rgb(94, 2, 117);
+        color: #070646;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .btn-back {
+        display: inline-block;
+        margin-top: 30px;
+        text-decoration: none;
+        color: #070646;
+        font-size: 14px;
+        font-weight: 500;
+    }
+    .btn-back:hover { text-decoration: underline; }
+</style>
 
-            <input type="file" name="photo" id="photo" style="display: none;" accept="image/*" onchange="this.form.submit()">
+<div class="profile-card">
+    <div class="photo-container">
+        <img src="<?= $photoPath ?>" alt="Admin Photo" class="profile-img">
+        
+        <form method="post" enctype="multipart/form-data" id="photoForm">
+            <label for="photo" class="upload-label" title="Change Photo">+</label>
+            <input type="file" name="photo" id="photo" style="display: none;" accept="image/*" onchange="document.getElementById('photoForm').submit()">
             <input type="hidden" name="upload_photo" value="1">
         </form>
-
-        <?php 
-            echo '<p style="text-align: center; font-size: 18px; line-height: 1.4; margin: 0;">
-                <span style="display: block; font-weight:bold; color:#10085a;">' . htmlspecialchars($admin['fullname']) . '</span>
-                <span style="display: block; font-weight: normal; color:#160869;">' . htmlspecialchars($admin['email']) . '</span>
-              </p>'; 
-        ?>
-
-        <?php if (isset($error)) { ?>
-            <p style="color:red; text-align:center;"><?= $error ?></p>
-        <?php } ?>
     </div>
-</div>
-    <?php
-        include __DIR__ . "/../includes/footer.php";
-    ?>
 
+    <span class="role-badge">Administrator</span>
+    <h2 class="admin-name"><?= htmlspecialchars($admin['fullname']) ?></h2>
+    <p class="admin-email"><?= htmlspecialchars($admin['email']) ?></p>
+
+    <?php if (isset($error)): ?>
+        <p style="color: #d9534f; background: #f9ebeb; padding: 10px; border-radius: 5px; font-size: 14px;"><?= $error ?></p>
+    <?php endif; ?>
+
+    <?php if (isset($_GET['success'])): ?>
+        <p style="color: #5cb85c; font-size: 14px;"></p>
+    <?php endif; ?>
+
+    <a href="../admin/dashboard.php" class="btn-back">← Back to Dashboard</a>
+</div>
+
+<?php include __DIR__ . "/../includes/footer.php"; ?>

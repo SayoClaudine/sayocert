@@ -1,0 +1,113 @@
+:root {
+    --primary-blue: #1e3a8a;
+    --primary-purple: #093f02;
+    --light-bg: #f8fafc;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --hover: #f1f5f9;
+}
+
+body {
+    font-family: 'Times New Roman', Times, serif;
+    background-color: var(--light-bg);
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    color: var(--primary-blue);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.students {
+    width: 95%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background: var(--white);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    border: none;
+}
+
+.students th {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    padding: 15px;
+    text-align: left;
+}
+
+.students td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border);
+    color: #000203;
+    font-size: 12px;
+}
+
+.students tr:hover {
+    background-color: var(--hover);
+}
+
+.students input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--primary-purple);
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+
+td:last-child {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px; 
+    border-bottom: 1px solid var(--border);
+}
+
+.action-btn1, .action-btn2, .action-btn3, button[name="update_student"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 4px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+}
+
+.action-btn1 { 
+    background-color: var(--primary-purple); 
+    color: white; 
+} 
+.action-btn2 { 
+    background-color: #b91c1c; 
+    color: white; 
+} 
+.action-btn3 { 
+    background-color: var(--primary-blue); 
+    color: white; 
+}
+
+button[name="update_student"] { 
+    background-color: #15803d; 
+    color: white; 
+}
+.students td a[href='studtable.php'] {
+    color: #64748b;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.action-btn1:hover, .action-btn2:hover, .action-btn3:hover {
+    opacity: 0.8;
+}

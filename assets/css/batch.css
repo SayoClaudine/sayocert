@@ -1,0 +1,42 @@
+
+/* Batch and Batch Students Table */
+.batchstud {
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background: var(--color-white);
+    color: #333;
+    border: 1px solid var(--color-dark-blue);
+    text-decoration: none;
+}
+.batchstud th {
+    background: var(--color-white);
+    color: white;
+    font-size: 13px;
+    padding: 12px;
+}
+.batchstud td {
+    padding: 10px;
+    border-top: 1px solid var(--color-border);
+}
+
+.batchy {
+    text-decoration: none;
+    color: var(--color-dark-blue);
+    font-weight: 600;
+}
+
+.btn {
+    background-color: #c0392b;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    padding: 5px 10px;
+    cursor: pointer;
+} 
+.batchstud tr:hover {
+    background: var(--color-hover);
+}
+.batchy:hover {
+    text-decoration: underline;
+}

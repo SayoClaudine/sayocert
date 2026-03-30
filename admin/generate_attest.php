@@ -1,76 +1,122 @@
 <?php
 session_start();
 require_once __DIR__ . "/../config/db.php";
+require_once __DIR__ . '/../libs/fpdf/fpdf.php';
+require_once __DIR__ . '/../libs/fpdi/src/autoload.php';
 
-// --- STEP 1: Listen for student selection ---
+use setasign\Fpdi\Fpdi;
+
+//If coming from student selection page
+//Save selected students in session and redirect to template page
+ 
 if (isset($_POST['generate'])) {
-    $selected_students = $_POST['student_ids'] ?? [];
+    $_SESSION['selected_students'] = $_POST['student_ids'] ?? [];
 
-    if (empty($selected_students)) {
-        die("Please select at least one student");
+    if (empty($_SESSION['selected_students'])) {
+        die("No students selected.");
     }
 
-    $_SESSION['selected_students'] = $selected_students;
     header("Location: templates.php");
     exit();
 }
-if (isset($_GET['template_id'])) {
-    $template_id = intval($_GET['template_id']);
-    $student_ids = $_SESSION['selected_students'] ?? [];
 
-    if (empty($student_ids)) {
-        die("No students selected. Please go back and select students first.");
-    }
+/**
+ * STEP 2: After selecting template (coming from templates.php)
+ */
+$template_id = $_POST['template_id'] ?? 1;
 
-    $stmt = $conn->prepare("SELECT * FROM templates WHERE id = ?");
-    $stmt->bind_param("i", $template_id);
-    $stmt->execute();
-    $template = $stmt->get_result()->fetch_assoc();
+// Choose PDF template file and coordinates
+if ($template_id == 1) {
+    $pdf_template_file = __DIR__ . "/../templates/TEMP1.pdf";
+    $name_x = 150; $name_y = 79;
+    $period_x = 100; $period_y = 96;
+    $date_x = 60; $date_y = 130;
 
-    if (!$template) {
-        die("Template not found");
-    }
+    $font_family = 'Times';
+    $font_style  = 'B';
+    $font_size   = 20;
+    $text_color  = [255, 215, 0]; // Gold
 
-    // Now generate attestation here
+} elseif ($template_id == 2) {
+    $pdf_template_file = __DIR__ . "/../templates/TEMP2.pdf";
+    $name_x = 130; $name_y = 93;
+    $period_x = 78; $period_y = 110;
+    $date_x = 35; $date_y = 150;
+
+    $font_family = 'Arial';
+    $font_style  = 'B';
+    $font_size   = 18;
+    $text_color  = [0, 102, 204]; // Blue
+
+} else {
+    die("Invalid template selected.");
 }
 
-    // Generate for each student
-    foreach ($student_ids as $sid) {
-        $s = $conn->prepare("SELECT fullname, startdate, enddate FROM students WHERE id=?");
-        $s->bind_param("i", $sid);
-        $s->execute();
-        $student = $s->get_result()->fetch_assoc();
+// Check file exists
+if (!file_exists($pdf_template_file)) {
+    die("Template PDF not found.");
+}
 
-        if (!$student) continue;
+// Get selected students from session
+$selected_students = $_SESSION['selected_students'] ?? [];
 
-        // Date calculation
-        $start = new DateTime($student['startdate']);
-        $end   = new DateTime($student['enddate']);
-        $diff  = $start->diff($end);
-        $months = ($diff->y * 12) + $diff->m + ($diff->d > 0 ? 1 : 0);
-        if ($months <= 0) $months = 1;
-        $period = $months . " Month(s)";
+if (empty($selected_students)) {
+    die("No students selected.");
+}
 
-        // Replace placeholders
-        $issue_date = date("Y-m-d"); // Format for DB
-        $replace = [
-            '{{student_name}}' => strtoupper($student['fullname']),
-            '{{period}}'       => $period,
-            '{{issue_date}}'   => date("d M Y", strtotime($issue_date))
-        ];
+// Create PDF
+$pdf = new Fpdi();
+$pdf->setSourceFile($pdf_template_file);
+$template = $pdf->importPage(1);
+$template_size = $pdf->getTemplateSize($template);
 
-        $finalHTML = str_replace(array_keys($replace), array_values($replace), $template['content']);
+// Set font and color
+$pdf->SetFont($font_family, $font_style, $font_size);
+$pdf->SetTextColor($text_color[0], $text_color[1], $text_color[2]);
 
-        //Added is_printed column
-        // We use '0' for is_printed because it's newly generated, not yet sent to a printer.
-        $is_printed = 0; 
-        $ins = $conn->prepare("INSERT INTO issued_attestations (student_id, template_id, content, issue_date, printed) VALUES (?, ?, ?, ?, ?)");
-        $ins->bind_param("iissi", $sid, $template_id, $finalHTML, $issue_date, $is_printed);
-        $ins->execute();
-    }
+// Loop through students
+foreach ($selected_students as $sid) {
+    $stmt = $conn->prepare("SELECT fullname, startdate, enddate FROM students WHERE id=?");
+    $stmt->bind_param("i", $sid);
+    $stmt->execute();
+    $student = $stmt->get_result()->fetch_assoc();
 
-    // Cleanup and redirect
-    unset($_SESSION['selected_students']);
-    header("Location: attest_view.php?success=1");
-    exit();
+    if (!$student) continue;
+
+    // Calculate internship period
+    $start = new DateTime($student['startdate']);
+    $end   = new DateTime($student['enddate']);
+    $diff  = $start->diff($end);
+
+    $months = ($diff->y * 12) + $diff->m + ($diff->d > 0 ? 1 : 0);
+    if ($months <= 0) $months = 1;
+
+    $period = $months . " Month" . ($months > 1 ? "s" : "");
+
+    // Add page
+    $pdf->AddPage('L', [$template_size['width'], $template_size['height']]);
+    $pdf->useTemplate($template, 0, 0, $template_size['width'], $template_size['height']);
+
+    // Write data
+    $pdf->SetXY($name_x, $name_y);
+    $pdf->Write(10, strtoupper($student['fullname']));
+
+    $pdf->SetXY($period_x, $period_y);
+    $pdf->Write(10, $period);
+
+    $pdf->SetXY($date_x, $date_y);
+    $pdf->Write(10, date("F d, Y"));
+
+    $insertStmt = $conn->prepare("INSERT INTO issued_attestations (template_id, student_id, printed, date_issued) VALUES (?, ?, 'no', NOW())
+    ");
+    $insertStmt->bind_param("ii", $template_id, $sid);
+    $insertStmt->execute();
+}
+
+
+unset($_SESSION['selected_students']);
+
+
+$pdf->Output("I", "certificates.pdf");
+exit();
 ?>

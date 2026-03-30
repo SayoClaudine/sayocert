@@ -2,7 +2,7 @@
 session_start();
 require_once __DIR__ . "/../config/db.php";
 
-$error = ""; // <-- IMPORTANT
+$error = "";
 
 if ($_SERVER['REQUEST_METHOD'] === "POST") {
 
@@ -44,54 +44,52 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     } else {
         $error = "User does not exist";
     }
-
 }
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-    <link rel="stylesheet" href="./../assets/css/form.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<link rel="stylesheet" href="./../assets/css/form.css">
+
 </head>
+
 <body>
 
-<div class="container">
+        <div class="container">
 
-    <!-- LEFT CARD -->
-    <form action="login.php" method="POST" class="form-card">
+            <form action="login.php" method="POST" class="form-card">
 
-        <div class="logo">
-            <img src="./../assets/images/logo.png" alt="Logo">
-        </div>
+                <div class="logo">
+                    <img src="./../assets/images/logo.png" alt="Logo">
+                </div>
 
-        <h2>Login Form</h2>
+                <h2>Login Form</h2>
 
-        <input type="email" name="email" placeholder="Email Address" required>
-        <input type="password" name="password" placeholder="Password" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+                <input type="password" name="password" placeholder="Password" required>
 
-        <button type="submit">Login</button>
+                <button type="submit">Login</button>
 
-        <?php
-        if ($_SERVER['REQUEST_METHOD'] === "POST" && !empty($error)) {
-            echo "<p class='error' id='errorMsg'>$error</p>";
-        }
-        ?>
-    </form>
+                <?php
+                    if ($_SERVER['REQUEST_METHOD'] === "POST" && !empty($error)) {
+                        echo "<p class='error' id='errorMsg'>$error</p>";
+                }
+            ?>
 
-    <!-- RIGHT BLANK CARD -->
-    <div class="side-card"></div>
+        </form>
+    </div>
 
-</div>
-
-<script>
-setTimeout(() => {
-    const error = document.getElementById("errorMsg");
-    if (error) error.style.display = "none";
-}, 2000);
-</script>
+    <script>
+        setTimeout(() => {
+            const error = document.getElementById("errorMsg");
+            if (error) error.style.display = "none";
+        }, 2000);
+    </script>
 
 </body>
 </html>
